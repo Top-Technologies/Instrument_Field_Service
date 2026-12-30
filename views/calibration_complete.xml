@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_calibration_complete" model="ir.ui.view">
+        <field name="name">instrument.calibration.complete.form</field>
+        <field name="model">instrument.calibration.complete</field>
+        <field name="arch" type="xml">
+            <form string="Complete Calibration">
+                <group>
+                    <field name="register_id"/>
+                    <field name="completion_date"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

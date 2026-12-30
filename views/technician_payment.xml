@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="technician_payment_table_form" model="ir.ui.view">
+        <field name="name">maintenance.payment.request.technician.table</field>
+        <field name="model">maintenance.payment.request</field>
+        <field name="inherit_id" ref="wb_maintenance_integration.view_maintenance_payment_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='regions']/field[@name='region_line_ids']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='regions']/field[@name='region_line_ids']/list" position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="edit">0</attribute>
+                <attribute name="delete">0</attribute>
+                <attribute name="editable"/>
+            </xpath>
+            <xpath expr="//page[@name='lines']/field[@name='line_ids']" position="replace"/>
+            <xpath expr="//field[@name='technician_matrix']" position="replace">
+                <field name="line_ids" widget="technician_dynamic_table" readonly="state != 'draft'" nolabel="1">
+                    <list>
+                        <field name="technician_id"/>
+                        <field name="region_counts"/>
+                        <field name="quantity_repaired"/>
+                        <field name="unit_price"/>
+                        <field name="advance"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

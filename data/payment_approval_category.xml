@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_technician_payment" model="approval.category">
+        <field name="name">Technician Payments</field>
+        <field name="description">Technician payment approval</field>
+        <field name="approval_minimum">1</field>
+        <field name="has_amount">optional</field>
+        <field name="has_reference">optional</field>
+    </record>
+</odoo>

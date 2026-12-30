@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_maintenance_payment_request"
+              name="Technician Payments"
+              parent="industry_fsm.fsm_menu_root"
+              action="wb_maintenance_integration.action_maintenance_payment_request"
+              sequence="65"/>
+</odoo>

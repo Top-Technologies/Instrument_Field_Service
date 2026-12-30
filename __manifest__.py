@@ -1,14 +1,30 @@
 {
     "name": "Instrument Field Service Register",
     "summary": "PCR installation register and field service maintenance task tracking",
-    "version": "19.0.1.0.17",
+    "version": "19.0.1.0.29",
     "category": "Services/Field Service",
     "license": "LGPL-3",
-    "depends": ["industry_fsm", "product"],
+    "pre_init_hook": "pre_init_hook",
+    "depends": ["industry_fsm", "industry_fsm_stock", "product", "account", "maintenance", "mail", "approvals", "wb_maintenance_integration"],
     "data": [
         "security/ir.model.access.csv",
+        "security/nonfunctional_rules.xml",
+        "data/calibration_cron.xml",
+        "data/technician_payment_sequence.xml",
         "views/instrument_register_views.xml",
+        "views/technician_payment_menu.xml",
+        "views/technician_payment.xml",
+        "views/calibration_complete.xml",
+        "views/nonfunctional_products.xml",
+        "data/payment_approval_category.xml",
+        "views/payment_approval.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "instrument_field_service/static/src/technician_table.js",
+            "instrument_field_service/static/src/technician_table.xml",
+        ],
+    },
     "application": False,
     "installable": True,
 }

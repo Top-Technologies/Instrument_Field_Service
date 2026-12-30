@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_technician_payment" model="ir.sequence">
+        <field name="name">Technician Payment Reference</field>
+        <field name="code">instrument.technician.payment</field>
+        <field name="prefix">TP-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
