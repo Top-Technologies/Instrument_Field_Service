@@ -1,7 +1,7 @@
 {
     "name": "Instrument Field Service Register",
     "summary": "PCR installation register and field service maintenance task tracking",
-    "version": "19.0.1.0.29",
+    "version": "19.0.1.0.31",
     "category": "Services/Field Service",
     "license": "LGPL-3",
     "pre_init_hook": "pre_init_hook",

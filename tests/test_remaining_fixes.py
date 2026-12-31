@@ -37,9 +37,15 @@ class TestRemainingFixes(TransactionCase):
         register._cron_calibration_reminders()
         register.invalidate_recordset()
         self.assertEqual(register.last_calibration_reminder, today)
+        activities = register.activity_ids.filtered(
+            lambda activity: activity.activity_type_id == self.env.ref("mail.mail_activity_data_todo")
+            and activity.user_id == self.env.user
+        )
+        self.assertEqual(len(activities), 1)
         register.last_calibration_reminder = today - timedelta(days=13)
         register._cron_calibration_reminders()
         self.assertEqual(register.last_calibration_reminder, today - timedelta(days=13))
+        self.assertEqual(register.activity_ids, activities)
 
     def test_historical_payment_not_repaired(self):
         payment = self.env["maintenance.payment.request"].create({})

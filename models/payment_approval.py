@@ -72,6 +72,21 @@ class ApprovalRequestPayment(models.Model):
     technician_payment_ids = fields.One2many("maintenance.payment.request", "approval_request_id", readonly=True)
     technician_payment_details = fields.Html(compute="_compute_technician_payment_details", compute_sudo=True)
 
+    def action_open_technician_payment(self):
+        self.ensure_one()
+        payment = self.technician_payment_ids[:1]
+        if not payment:
+            raise UserError(_("This approval is not linked to a technician payment request."))
+        payment.check_access("read")
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Technician Payment Request"),
+            "res_model": "maintenance.payment.request",
+            "res_id": payment.id,
+            "view_mode": "form",
+            "target": "current",
+        }
+
     @api.depends("technician_payment_ids", "technician_payment_ids.line_ids",
                  "technician_payment_ids.line_ids.unit_price", "technician_payment_ids.line_ids.advance",
                  "technician_payment_ids.line_ids.quantity_repaired", "technician_payment_ids.payment_request_number")

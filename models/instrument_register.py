@@ -12,6 +12,7 @@ _logger = logging.getLogger(__name__)
 
 class InstrumentFieldServiceRegister(models.Model):
     _name = "instrument.field.service.register"
+    _inherit = ["mail.activity.mixin"]
     _description = "Instrument Field Service Register"
     _rec_name = "customer_name"
     _order = "delivery_date desc, register_no, id desc"
@@ -156,17 +157,18 @@ class InstrumentFieldServiceRegister(models.Model):
             if record.last_calibration_reminder and today < record.last_calibration_reminder + timedelta(days=14):
                 continue
             recipients = record.calibration_recipient_ids or record.create_uid
-            recipient = ",".join(sorted(set(filter(None, recipients.mapped("partner_id.email")))))
-            if not recipient:
+            recipients = recipients.filtered("active")
+            if not recipients:
                 continue
-            self.env["mail.mail"].sudo().create({
-                "subject": _("Calibration reminder: %s", record.display_name),
-                "email_to": recipient,
-                "body_html": Markup("<p>%s</p><p>%s</p>") % (
-                    escape(_("Calibration is scheduled for %s.", record.next_calibration_date)),
-                    escape(_("Instrument: %s", record.display_name)),
-                ),
-            })
+            for user in recipients:
+                record.sudo().activity_schedule(
+                    "mail.mail_activity_data_todo", user_id=user.id, date_deadline=today,
+                    summary=_("Calibration reminder"),
+                    note=Markup("<p>%s</p><p>%s</p>") % (
+                        escape(_("Calibration is scheduled for %s.", record.next_calibration_date)),
+                        escape(_("Instrument: %s", record.display_name)),
+                    ),
+                )
             record.last_calibration_reminder = today
 
 
